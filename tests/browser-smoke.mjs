@@ -24,7 +24,11 @@ try {
   const expectText = async (text) => page.getByText(text, { exact: true }).first().waitFor();
   const select = (id) => page.locator(`[data-ticket="${id}"]`).click();
   const run = () => page.getByRole("button", { name: "Run triage", exact: true }).click();
-  const capture = (name) => captures ? page.screenshot({ path: join(captures, name), animations: "disabled", style: "#toast { visibility: hidden; }" }) : null;
+  const capture = async (name) => {
+    if (!captures) return;
+    await page.waitForFunction(() => document.querySelector("#toast").textContent === "");
+    await page.screenshot({ path: join(captures, name), animations: "disabled" });
+  };
 
   await page.goto(origin);
   await select("SD-1048");
@@ -34,6 +38,23 @@ try {
   await page.locator("#KB-201.highlight").waitFor();
   await page.getByRole("button", { name: "Back to ticket" }).click();
   await capture("01-draft.png");
+  await page.getByRole("button", { name: "Review draft" }).click();
+  const reviewedReply = "Hi Nora, your workspace owner can download the paid invoice in Settings → Billing.";
+  await page.getByLabel("Reply for review").fill(reviewedReply);
+  await page.getByRole("button", { name: "Save review" }).click();
+  await expectText("Reviewed reply");
+  await page.reload();
+  await expectText(reviewedReply);
+  const queue = await (await context.request.get(`${origin}/api/desk`)).json();
+  const invoice = queue.tickets.find((ticket) => ticket.id === "SD-1048");
+  assert.equal(invoice.result.reviewed_reply, reviewedReply);
+  assert.match(invoice.result.draft, /Invoice history/);
+  assert.equal(invoice.result.citations[0].id, "KB-201");
+  const rerun = await context.request.post(`${origin}/api/tickets/SD-1048/run`, {
+    data: { revision: invoice.revision },
+  });
+  assert.equal(rerun.status(), 409);
+  await capture("01b-reviewed.png");
 
   await select("SD-1047");
   await run();
@@ -90,7 +111,7 @@ try {
   await page.locator(".assistant").scrollIntoViewIfNeeded();
   await capture("mobile.png");
   assert.deepEqual(browserErrors, []);
-  console.log("Browser smoke passed: draft, citations, clarification, follow-up, handoff, report, create, persistence, reset, mobile.");
+  console.log("Browser smoke passed: draft, citations, editing and saving reviewed reply, clarification, follow-up, handoff, report, create, persistence, reset, mobile.");
 } finally {
   await browser.close();
 }

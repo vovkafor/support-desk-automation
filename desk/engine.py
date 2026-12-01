@@ -12,7 +12,7 @@ DATA = Path(__file__).with_name("data")
 Category = Literal["access", "billing", "exports", "workspace", "other"]
 Route = Literal["draft", "clarify", "handoff"]
 CATEGORIES: tuple[Category, ...] = ("access", "billing", "exports", "workspace", "other")
-POLICY_VERSION = "2026-12-01.2"
+POLICY_VERSION = "2026-12-01.3"
 
 
 @dataclass(frozen=True)
@@ -126,7 +126,8 @@ RISK: tuple[tuple[Category, str, str], ...] = (
     ("workspace", r"(?:transfer|change).{0,25}owner(?:ship)?|delete.{0,15}workspace|remove.{0,20}(?:owner|admin)",
      "Workspace ownership or deletion needs operator review."),
     ("exports", r"(?:csv|pdf|export|download).{0,30}(?:fail|blank|empty|broken|missing rows|tim(?:e|es|ed) out|404|500)|"
-     r"(?:error|fail|blank|empty).{0,20}(?:csv|pdf|export|download)",
+     r"(?:error|fail|blank|empty).{0,20}(?:csv|pdf|export|download)|"
+     r"\b(?:export|download)\w*.{0,80}\b(?:tim(?:e|es|ed)[ -]out|timeout)\b",
      "The export failure needs investigation."),
 )
 EXPORT_TERMS = ("export", "download report", "report download", "report file", "take a report")
@@ -134,6 +135,9 @@ CSV_TERMS = ("csv", "spreadsheet", "excel", "raw rows", "table data", "raw data"
 PDF_TERMS = ("pdf", "print", "printable", "page layout", "snapshot")
 AMBIGUOUS = "Which format do you need: CSV for the report’s rows, or PDF for its page layout?"
 UNKNOWN = "Could you tell us what you were trying to do and what stopped you?"
+ROLE_CHANGE = re.compile(
+    r"\b(?:promote|demote|downgrade|upgrade) (?:[a-z0-9]+ ){0,4}(?:viewer|editor|member|admin)\b"
+)
 
 
 class Engine:
@@ -151,9 +155,18 @@ class Engine:
         recent = words(customer_messages[-1]) if customer_messages else ""
         risk_text = "\n".join([subject, *customer_messages]).lower().replace("’", "'")
 
+        role_change_intent = ROLE_CHANGE.search(all_text) is not None
+
+        def score(article: Article) -> int:
+            relevance = term_score(all_text, self.terms[article.id])
+            relevance += term_score(subject_terms, self.terms[article.id]) // 2
+            # Specific role-change language outweighs a generic member mention.
+            if article.id == "KB-402" and role_change_intent:
+                relevance += 7
+            return relevance
+
         scored = sorted(
-            ((term_score(all_text, self.terms[article.id]) + term_score(subject_terms, self.terms[article.id]) // 2,
-              article) for article in self.articles),
+            ((score(article), article) for article in self.articles),
             key=lambda item: (-item[0], item[1].id),
         )
         matches = [(score, article) for score, article in scored if score]

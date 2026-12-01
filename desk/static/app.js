@@ -7,7 +7,7 @@ const escapeHTML = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => 
   {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[char]
 ));
 const icon = (name) => `<svg aria-hidden="true"><use href="#i-${name}"/></svg>`;
-const state = {tickets: [], selected: null, mode: "offline", page: "inbox", pending: new Set(), request: 0};
+const state = {tickets: [], selected: null, mode: "offline", page: "inbox", pending: new Set(), reviewing: null, request: 0};
 const statusFor = (ticket) => ticket.result?.route ?? "new";
 const status = (route) => `<span class="status ${route}">${statusText[route]}</span>`;
 const selectedTicket = () => state.tickets.find((ticket) => ticket.id === state.selected);
@@ -88,7 +88,7 @@ function renderConversation(ticket) {
       <label for="reply-message">Simulate a customer reply</label>
       <textarea id="reply-message" maxlength="1500" rows="2" placeholder="Type the customer’s answer…" required></textarea>
       <button class="button secondary" type="submit">${icon("plus")} Add reply</button></form>` : ""}
-    <footer class="thread-footer">${icon("check")} Messages stay in this demo workspace.</footer>`;
+    <footer class="thread-footer">${icon("check")} Messages stay in this workspace.</footer>`;
   if (canReply) {
     $("#reply-form").addEventListener("submit", (event) => {
       event.preventDefault();
@@ -113,9 +113,18 @@ function renderAssistant(ticket) {
         <span>${escapeHTML(source.title)}<small>${escapeHTML(source.id)} · v${escapeHTML(source.version)}</small></span>${icon("arrow")}
       </button>`).join("");
     const copyButton = `<button class="copy" id="copy-result">${icon("copy")} Copy</button>`;
+    const review = result.reviewed_reply;
+    const editing = state.reviewing === ticket.id;
+    const reviewForm = `<form id="review-form">
+      <label for="review-message">Reply for review</label>
+      <textarea id="review-message" rows="6" maxlength="3000" required>${escapeHTML(review ?? result.draft)}</textarea>
+      <div class="actions"><button type="submit" class="button primary">Save review</button>
+      <button type="button" class="button secondary" id="cancel-review">Cancel</button></div>
+    </form>`;
     const cards = {
-      draft: `<div class="result-card"><div class="row"><h3>${icon("doc")} Draft reply</h3>${copyButton}</div>
-        <p class="draft-text">${escapeHTML(result.draft)}</p></div>`,
+      draft: `<div class="result-card"><div class="row"><h3>${icon("doc")} ${review ? "Reviewed reply" : "Draft reply"}</h3>${editing ? "" : copyButton}</div>
+        ${editing ? reviewForm : `<p class="draft-text">${escapeHTML(review ?? result.draft)}</p>
+          <button id="open-review" class="button secondary" ${busy ? "disabled" : ""}>${review ? "Edit reply" : "Review draft"}</button>`}</div>`,
       clarify: `<div class="result-card"><div class="row"><h3>${icon("chat")} Clarifying question</h3>${copyButton}</div>
         <p class="draft-text">${escapeHTML(result.question)}</p></div>`,
       handoff: `<div class="result-card"><div class="row"><h3>${icon("user")} Operator handoff</h3>${copyButton}</div>
@@ -125,7 +134,9 @@ function renderAssistant(ticket) {
       <div class="result-card"><div class="row"><h3>${icon("check")} Triage decision</h3>
       <span class="route-label">${escapeHTML(categories[result.category])}</span></div><p>${escapeHTML(result.reason)}</p></div>
       ${cards[result.route]}
-      ${sources ? `<div class="result-card"><h3>${icon("book")} ${result.route === "handoff" ? "Articles considered" : "Cited source"}</h3>${sources}</div>` : ""}
+      ${result.reviewed_reply ? `<details class="trace"><summary>Original draft</summary>
+        <p class="original-draft">${escapeHTML(result.draft)}</p></details>` : ""}
+      ${sources ? `<div class="result-card"><h3>${icon("book")} ${result.route === "handoff" ? "Articles considered" : result.reviewed_reply ? "Original draft source" : "Cited source"}</h3>${sources}</div>` : ""}
       <details class="trace"><summary>Decision details</summary>
       <p>Policy ${escapeHTML(result.policy)} · ${escapeHTML(result.model || (result.mode === "llm" ? "Local policy" : "Offline engine"))} ·
       ${Number(result.latency_ms).toFixed(2)} ms</p>
@@ -134,15 +145,29 @@ function renderAssistant(ticket) {
   }
   const panel = $("#assistant");
   panel.innerHTML = `${heading}<div class="assistant-body">${body}
-    ${ticket ? `<button id="run" class="button ${result ? "secondary" : "primary"} run" ${busy ? "disabled" : ""}>
+    ${ticket && !result?.reviewed_reply && state.reviewing !== ticket.id ? `<button id="run" class="button ${result ? "secondary" : "primary"} run" ${busy ? "disabled" : ""}>
       ${icon("spark")} ${busy ? "Analyzing…" : result ? "Run again" : "Run triage"}</button>` : ""}</div>`;
 
   $("#run")?.addEventListener("click", () => mutateTicket(ticket, "run", {}));
+  $("#open-review")?.addEventListener("click", () => {
+    state.reviewing = ticket.id;
+    renderAssistant(ticket);
+    $("#review-message")?.focus();
+  });
+  $("#cancel-review")?.addEventListener("click", () => {
+    state.reviewing = null;
+    renderAssistant(ticket);
+    $("#open-review")?.focus();
+  });
+  $("#review-form")?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    mutateTicket(ticket, "review", {message: $("#review-message").value});
+  });
   $("#copy-result")?.addEventListener("click", async () => {
     const sources = result.citations.map((ref) => `${ref.id} v${ref.version} — ${ref.title}\n${ref.quote}`).join("\n\n");
     const history = result.history.map((entry) => `${entry.role === "desk" ? "Operator" : ticket.customer}: ${entry.text}`).join("\n");
-    const text = result.draft ? `${result.draft}\n\nSource: ${sources}` : result.question ??
-      `${ticket.id} · ${ticket.subject}\nCategory: ${categories[result.category]}\nReason: ${result.reason}\n\nHistory:\n${history}${sources ? `\n\nSources considered:\n${sources}` : ""}`;
+    const text = result.reviewed_reply ?? (result.draft ? `${result.draft}\n\nSource: ${sources}` : result.question ??
+      `${ticket.id} · ${ticket.subject}\nCategory: ${categories[result.category]}\nReason: ${result.reason}\n\nHistory:\n${history}${sources ? `\n\nSources considered:\n${sources}` : ""}`);
     try {
       await navigator.clipboard.writeText(text);
       toast("Copied for operator review.");
@@ -174,11 +199,17 @@ async function mutateTicket(ticket, action, values) {
   if (!ticket || state.pending.has(ticket.id)) return;
   state.pending.add(ticket.id);
   if (action === "reply") $("#reply-form button").disabled = true;
-  renderAssistant(selectedTicket());
+  if (action === "review") $("#review-form button[type=submit]").disabled = true;
+  else renderAssistant(selectedTicket());
   try {
     const next = await api(`/api/tickets/${encodeURIComponent(ticket.id)}/${action}`, {revision: ticket.revision, ...values});
     state.tickets = state.tickets.map((item) => item.id === next.id ? next : item);
-    toast(action === "run" ? `Triage complete · ${statusText[next.result.route]}.` : "Demo reply added. Run triage again.");
+    if (action === "review") {
+      if (state.reviewing === ticket.id) state.reviewing = null;
+      toast("Reviewed reply saved.");
+    } else {
+      toast(action === "run" ? `Triage complete · ${statusText[next.result.route]}.` : "Demo reply added. Run triage again.");
+    }
     renderMetrics();
     renderQueue();
     if (state.selected === ticket.id) renderConversation(next);
@@ -190,6 +221,9 @@ async function mutateTicket(ticket, action, values) {
   } finally {
     state.pending.delete(ticket.id);
     renderAssistant(selectedTicket());
+    if (action === "review" && state.selected === ticket.id && $("#review-message")) {
+      $("#review-message").value = values.message;
+    }
     const replyButton = $("#reply-form button");
     if (replyButton) replyButton.disabled = state.pending.has(state.selected);
   }
@@ -273,6 +307,7 @@ $("#ticket-list").addEventListener("click", (event) => {
   const button = event.target.closest("[data-ticket]");
   if (!button) return;
   state.selected = button.dataset.ticket;
+  state.reviewing = null;
   render();
   document.querySelector(".ticket.selected")?.focus({preventScroll: true});
 });
@@ -294,7 +329,7 @@ $("#create-form").addEventListener("submit", async (event) => {
     $("#filter").value = "all";
     $("#search").value = "";
     render();
-    toast("Demo ticket created.");
+    toast("Ticket created.");
   } catch (error) {
     $("#create-error").textContent = error.message;
   } finally {

@@ -79,3 +79,18 @@ class TestEngine(unittest.TestCase):
         self.assertEqual(result.input_tokens, 120)
         self.assertEqual(result.model, "stub")
         self.assertIsNone(result.draft)
+
+    def test_export_timeout_takes_priority_over_format_question(self) -> None:
+        selector = StubSelector("KB-301")
+        result = Engine(selector=selector).run([
+            Message("customer", "When I export our weekly revenue report for all eight regions it times out.")
+        ])
+        self.assertEqual((result.category, result.route), ("exports", "handoff"))
+        self.assertEqual(selector.calls, 0)
+
+    def test_role_change_outranks_inviting_a_new_member(self) -> None:
+        result = Engine().run([
+            Message("customer", "Can I promote a current workspace viewer to editor or should I add a new member?")
+        ])
+        self.assertEqual((result.category, result.route), ("workspace", "draft"))
+        self.assertEqual(result.citations[0].id, "KB-402")

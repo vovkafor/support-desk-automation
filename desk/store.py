@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Iterator, Sequence
 
-from .engine import DATA, Message, Result
+from .engine import DATA, Message
 
 
 class Conflict(Exception):
@@ -107,11 +107,11 @@ class Store:
                        (ticket_id, customer, initials, subject, stamp, self.encode_messages([Message("customer", message)])))
         return self.get(ticket_id)
 
-    def update(self, ticket: Ticket, result: Result | None, messages: Sequence[Message]) -> Ticket:
+    def update(self, ticket: Ticket, result: dict[str, object] | None, messages: Sequence[Message]) -> Ticket:
         with self.connection() as conn:
             count = conn.execute("""UPDATE tickets SET result = ?, messages = ?, revision = revision + 1
                              WHERE id = ? AND revision = ?""",
-                             (json.dumps(result.payload()) if result else None, self.encode_messages(messages),
+                             (json.dumps(result) if result is not None else None, self.encode_messages(messages),
                               ticket.id, ticket.revision)).rowcount
             if not count:
                 raise Conflict("The ticket changed. Refresh it and try again.")

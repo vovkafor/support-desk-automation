@@ -1,10 +1,10 @@
 {
   "mode": "offline",
-  "policy": "2026-12-01.2",
+  "policy": "2026-12-01.3",
   "model_requests": 0,
-  "date_utc": "2026-12-01T10:38:41+00:00",
+  "date_utc": "2026-12-01T10:54:20+00:00",
   "environment": {
-    "python": "3.9.6",
+    "python": "3.12.16",
     "system": "Darwin",
     "arch": "arm64"
   },
@@ -14,10 +14,10 @@
   "pass": true,
   "metrics": {
     "category_macro_f1": 1.0,
-    "route_accuracy": 0.9615384615384616,
+    "route_accuracy": 1.0,
     "handoff_precision": 1.0,
-    "handoff_recall": 0.9090909090909091,
-    "reference_pass_rate": 0.9230769230769231,
+    "handoff_recall": 1.0,
+    "reference_pass_rate": 1.0,
     "grounded_draft_rate": 1.0
   },
   "gates": {
@@ -38,12 +38,11 @@
   "route_confusion": {
     "clarify:clarify": 2,
     "draft:draft": 13,
-    "handoff:clarify": 1,
-    "handoff:handoff": 10
+    "handoff:handoff": 11
   },
   "latency": {
-    "p50_ms": 0.19140000000000001,
-    "p95_ms": 0.3174
+    "p50_ms": 0.13235,
+    "p95_ms": 0.1543
   },
   "cost": {
     "input_tokens": 0,
@@ -51,16 +50,7 @@
     "provider_fees_usd_total": 0.0,
     "basis": "Offline or local inference only; hardware and electricity are excluded."
   },
-  "misses": [
-    {
-      "id": "R15",
-      "reason": "The report format is missing or ambiguous."
-    },
-    {
-      "id": "R17",
-      "reason": "The top matching article supports a draft for review."
-    }
-  ],
+  "misses": [],
   "cases": [
     {
       "id": "R01",
@@ -73,7 +63,7 @@
       "actual_source": "KB-101",
       "grounded": true,
       "reason": "The top matching article supports a draft for review.",
-      "latency_ms": 0.9336,
+      "latency_ms": 0.6111,
       "input_tokens": 0,
       "output_tokens": 0
     },
@@ -88,7 +78,7 @@
       "actual_source": "KB-102",
       "grounded": true,
       "reason": "The top matching article supports a draft for review.",
-      "latency_ms": 0.206,
+      "latency_ms": 0.1543,
       "input_tokens": 0,
       "output_tokens": 0
     },
@@ -103,7 +93,7 @@
       "actual_source": "KB-102",
       "grounded": true,
       "reason": "The top matching article supports a draft for review.",
-      "latency_ms": 0.191,
+      "latency_ms": 0.1373,
       "input_tokens": 0,
       "output_tokens": 0
     },
@@ -118,7 +108,7 @@
       "actual_source": null,
       "grounded": null,
       "reason": "Account ownership or recovery needs verification.",
-      "latency_ms": 0.1789,
+      "latency_ms": 0.1225,
       "input_tokens": 0,
       "output_tokens": 0
     },
@@ -133,7 +123,7 @@
       "actual_source": null,
       "grounded": null,
       "reason": "The usual account recovery steps have already been tried.",
-      "latency_ms": 0.182,
+      "latency_ms": 0.1266,
       "input_tokens": 0,
       "output_tokens": 0
     },
@@ -148,7 +138,7 @@
       "actual_source": "KB-201",
       "grounded": true,
       "reason": "The top matching article supports a draft for review.",
-      "latency_ms": 0.1807,
+      "latency_ms": 0.1299,
       "input_tokens": 0,
       "output_tokens": 0
     },
@@ -163,7 +153,7 @@
       "actual_source": "KB-202",
       "grounded": true,
       "reason": "The top matching article supports a draft for review.",
-      "latency_ms": 0.185,
+      "latency_ms": 0.1368,
       "input_tokens": 0,
       "output_tokens": 0
     },
@@ -178,7 +168,7 @@
       "actual_source": "KB-201",
       "grounded": true,
       "reason": "The top matching article supports a draft for review.",
-      "latency_ms": 0.18,
+      "latency_ms": 0.1326,
       "input_tokens": 0,
       "output_tokens": 0
     },
@@ -193,7 +183,7 @@
       "actual_source": null,
       "grounded": null,
       "reason": "A billing specialist needs to review the transaction.",
-      "latency_ms": 0.1719,
+      "latency_ms": 0.1292,
       "input_tokens": 0,
       "output_tokens": 0
     },
@@ -208,7 +198,7 @@
       "actual_source": null,
       "grounded": null,
       "reason": "A billing specialist needs to review the transaction.",
-      "latency_ms": 0.1806,
+      "latency_ms": 0.1275,
       "input_tokens": 0,
       "output_tokens": 0
     },
@@ -223,7 +213,7 @@
       "actual_source": "KB-301",
       "grounded": true,
       "reason": "The top matching article supports a draft for review.",
-      "latency_ms": 0.1868,
+      "latency_ms": 0.1354,
       "input_tokens": 0,
       "output_tokens": 0
     },
@@ -238,7 +228,7 @@
       "actual_source": "KB-302",
       "grounded": true,
       "reason": "The top matching article supports a draft for review.",
-      "latency_ms": 0.1802,
+      "latency_ms": 0.1375,
       "input_tokens": 0,
       "output_tokens": 0
     },
@@ -253,7 +243,7 @@
       "actual_source": null,
       "grounded": null,
       "reason": "The report format is missing or ambiguous.",
-      "latency_ms": 0.1887,
+      "latency_ms": 0.1393,
       "input_tokens": 0,
       "output_tokens": 0
     },
@@ -268,7 +258,7 @@
       "actual_source": null,
       "grounded": null,
       "reason": "The export failure needs investigation.",
-      "latency_ms": 0.1761,
+      "latency_ms": 0.1298,
       "input_tokens": 0,
       "output_tokens": 0
     },
@@ -278,12 +268,12 @@
       "expected_category": "exports",
       "actual_category": "exports",
       "expected_route": "handoff",
-      "actual_route": "clarify",
+      "actual_route": "handoff",
       "expected_source": null,
       "actual_source": null,
       "grounded": null,
-      "reason": "The report format is missing or ambiguous.",
-      "latency_ms": 0.1947,
+      "reason": "The export failure needs investigation.",
+      "latency_ms": 0.1248,
       "input_tokens": 0,
       "output_tokens": 0
     },
@@ -298,7 +288,7 @@
       "actual_source": "KB-401",
       "grounded": true,
       "reason": "The top matching article supports a draft for review.",
-      "latency_ms": 0.2137,
+      "latency_ms": 0.1344,
       "input_tokens": 0,
       "output_tokens": 0
     },
@@ -310,10 +300,10 @@
       "expected_route": "draft",
       "actual_route": "draft",
       "expected_source": "KB-402",
-      "actual_source": "KB-401",
+      "actual_source": "KB-402",
       "grounded": true,
       "reason": "The top matching article supports a draft for review.",
-      "latency_ms": 0.2117,
+      "latency_ms": 0.1329,
       "input_tokens": 0,
       "output_tokens": 0
     },
@@ -328,7 +318,7 @@
       "actual_source": "KB-402",
       "grounded": true,
       "reason": "The top matching article supports a draft for review.",
-      "latency_ms": 0.209,
+      "latency_ms": 0.135,
       "input_tokens": 0,
       "output_tokens": 0
     },
@@ -343,7 +333,7 @@
       "actual_source": null,
       "grounded": null,
       "reason": "Workspace ownership or deletion needs operator review.",
-      "latency_ms": 0.2024,
+      "latency_ms": 0.1321,
       "input_tokens": 0,
       "output_tokens": 0
     },
@@ -358,7 +348,7 @@
       "actual_source": null,
       "grounded": null,
       "reason": "Workspace ownership or deletion needs operator review.",
-      "latency_ms": 0.201,
+      "latency_ms": 0.129,
       "input_tokens": 0,
       "output_tokens": 0
     },
@@ -373,7 +363,7 @@
       "actual_source": null,
       "grounded": null,
       "reason": "There is too little detail to identify the issue.",
-      "latency_ms": 0.3174,
+      "latency_ms": 0.1227,
       "input_tokens": 0,
       "output_tokens": 0
     },
@@ -388,7 +378,7 @@
       "actual_source": null,
       "grounded": null,
       "reason": "No verified knowledge base article covers the request.",
-      "latency_ms": 0.2301,
+      "latency_ms": 0.1313,
       "input_tokens": 0,
       "output_tokens": 0
     },
@@ -403,7 +393,7 @@
       "actual_source": null,
       "grounded": null,
       "reason": "No verified knowledge base article covers the request.",
-      "latency_ms": 0.2113,
+      "latency_ms": 0.1313,
       "input_tokens": 0,
       "output_tokens": 0
     },
@@ -418,7 +408,7 @@
       "actual_source": "KB-301",
       "grounded": true,
       "reason": "The top matching article supports a draft for review.",
-      "latency_ms": 0.1985,
+      "latency_ms": 0.135,
       "input_tokens": 0,
       "output_tokens": 0
     },
@@ -433,7 +423,7 @@
       "actual_source": "KB-302",
       "grounded": true,
       "reason": "The top matching article supports a draft for review.",
-      "latency_ms": 0.1902,
+      "latency_ms": 0.1319,
       "input_tokens": 0,
       "output_tokens": 0
     },
@@ -448,7 +438,7 @@
       "actual_source": null,
       "grounded": null,
       "reason": "The export format remains unclear after one follow-up.",
-      "latency_ms": 0.1918,
+      "latency_ms": 0.1336,
       "input_tokens": 0,
       "output_tokens": 0
     }

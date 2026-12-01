@@ -18,7 +18,7 @@ class TestStore(unittest.TestCase):
     def test_persists_result_and_rejects_stale_run(self) -> None:
         ticket = self.store.get("SD-1048")
         result = Engine().run(ticket.history, ticket.subject)
-        updated = self.store.update(ticket, result, ticket.history)
+        updated = self.store.update(ticket, result.payload(), ticket.history)
         self.assertEqual(updated.revision, 1)
         self.assertEqual(Store(self.db).get(ticket.id), updated)
         with self.assertRaises(Conflict):

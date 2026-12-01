@@ -98,7 +98,7 @@ def handler_for(engine: Engine, store: Store, report_path: Path, llm_report_path
                     raise ValueError("Confirm the queue reset.")
                 self.send_json([ticket.payload() for ticket in store.reset()])
                 return
-            match = re.fullmatch(r"/api/tickets/(SD-[0-9]+)/(?P<action>run|reply)", self.path)
+            match = re.fullmatch(r"/api/tickets/(SD-[0-9]+)/(?P<action>run|reply|review)", self.path)
             if not match:
                 self.send_json({"error": "Page not found."}, 404)
                 return
@@ -113,8 +113,16 @@ def handler_for(engine: Engine, store: Store, report_path: Path, llm_report_path
                 history = (*ticket.history, Message("desk", question),
                            Message("customer", string_field(body, "message", 1500)))
                 updated = store.update(ticket, None, history)
+            elif match["action"] == "review":
+                if not ticket.result or ticket.result.get("route") != "draft":
+                    raise Conflict("Run triage and open a draft before saving a review.")
+                reviewed = string_field(body, "message", 3000)
+                updated = store.update(ticket, {**ticket.result, "reviewed_reply": reviewed}, ticket.history)
             else:
-                updated = store.update(ticket, engine.run(ticket.history, ticket.subject), ticket.history)
+                if ticket.result and ticket.result.get("reviewed_reply"):
+                    raise Conflict("This reply has been reviewed and saved. Use Edit reply to update it.")
+                result = engine.run(ticket.history, ticket.subject)
+                updated = store.update(ticket, result.payload(), ticket.history)
             self.send_json(updated.payload())
 
     return Handler

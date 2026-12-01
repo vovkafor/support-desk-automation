@@ -136,12 +136,17 @@ h3 { font-size: 14px }
 .route-label { font-size: 10px; font-weight: 720; color: var(--accent-dark); background: var(--soft); padding: 4px 6px; border-radius: 5px }
 .copy { border: 0; border-radius: 5px; padding: 3px 5px; background: var(--soft); display: flex; gap: 4px; align-items: center; color: var(--accent-dark); font-size: 10px; font-weight: 680 }
 .copy svg { width: 12px; height: 12px }
+#review-form { display: grid; gap: 6px }
+#review-form label { color: var(--muted); font-size: 11px; font-weight: 680 }
+#review-form textarea { font-size: 12px; line-height: 1.5 }
+#open-review { margin-top: 9px; min-height: 30px; padding: 5px 8px }
 .source-button { border: 1px solid #e8e2fb; background: #f7f4ff; border-radius: 7px; display: flex; justify-content: space-between; align-items: center; gap: 8px; text-align: left; padding: 8px; width: 100%; color: var(--accent-dark); font-size: 11px; font-weight: 690; margin-top: 5px }
 .source-button:hover { background: #eee8ff }
 .source-button small { color: var(--muted); display: block; font-size: 10px; font-weight: 450; margin-top: 3px }
 .source-button svg { width: 14px; height: 14px }
 .trace { color: var(--muted); font-size: 11px; line-height: 1.55 }
 .trace summary { cursor: pointer; color: #56487b; font-weight: 680 }
+.original-draft { white-space: pre-wrap; margin-top: 5px }
 .trace ul { padding-left: 15px; margin: 6px 0 }
 .empty { padding: 22px 14px; color: var(--muted); font-size: 12px }
 .reply { display: grid; gap: 6px; padding: 0 16px 14px }
