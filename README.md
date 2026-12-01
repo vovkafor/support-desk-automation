@@ -2,7 +2,7 @@
 
 **Support automation that gives an operator a draft they can verify and edit.**
 
-A portfolio project by [@vovkafor](https://github.com/vovkafor) · [Demo walkthrough](docs/demo/walkthrough.webp) · [Engineering notes](docs/engineering.md) · [CI runs](https://github.com/vovkafor/support-desk-automation/actions/workflows/verify.yml)
+A portfolio project by [Volodymyr Formanchuk (@vovkafor)](https://github.com/vovkafor) · [Demo walkthrough](docs/demo/walkthrough.webp) · [Engineering notes](docs/engineering.md) · [CI runs](https://github.com/vovkafor/support-desk-automation/actions/workflows/verify.yml)
 
 ![Relay Desk inbox showing a reviewed support reply and its original source](docs/demo/inbox.png)
 
