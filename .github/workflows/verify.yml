@@ -27,8 +27,8 @@ jobs:
       - name: Smoke test container
         run: |
           docker run --rm -d --name relay-desk -p 127.0.0.1:8080:8080 relay-desk
-          trap 'docker stop relay-desk' EXIT
-          curl -fsS --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:8080/healthz
+          trap 'docker logs relay-desk; docker stop --time 3 relay-desk' EXIT
+          curl -fsS --retry 10 --retry-all-errors --retry-delay 1 --max-time 3 http://127.0.0.1:8080/healthz
           curl -fsS http://127.0.0.1:8080/api/desk | python -c 'import json,sys; assert len(json.load(sys.stdin)["tickets"]) == 6'
       - uses: actions/setup-node@v4
         with:
@@ -40,5 +40,5 @@ jobs:
           python -m desk.server --db /tmp/relay-browser.sqlite3 &
           server=$!
           trap 'kill $server' EXIT
-          curl -fsS --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:8080/healthz
+          curl -fsS --retry 10 --retry-all-errors --retry-delay 1 --max-time 3 http://127.0.0.1:8080/healthz
           node tests/browser-smoke.mjs
