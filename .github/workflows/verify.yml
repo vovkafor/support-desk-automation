@@ -1,0 +1,44 @@
+name: Verify
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python-and-container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m mypy
+      - run: python -m unittest discover -s tests -v
+      - run: python -m evals.run --out /tmp/relay-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: offline-evaluation
+          path: /tmp/relay-report.json
+      - run: docker build -t relay-desk .
+      - name: Smoke test container
+        run: |
+          docker run --rm -d --name relay-desk -p 127.0.0.1:8080:8080 relay-desk
+          trap 'docker stop relay-desk' EXIT
+          curl -fsS --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:8080/healthz
+          curl -fsS http://127.0.0.1:8080/api/desk | python -c 'import json,sys; assert len(json.load(sys.stdin)["tickets"]) == 6'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: npm install --no-save playwright@1.62.1
+      - run: npx playwright install --with-deps chromium
+      - name: Browser smoke test
+        run: |
+          python -m desk.server --db /tmp/relay-browser.sqlite3 &
+          server=$!
+          trap 'kill $server' EXIT
+          curl -fsS --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:8080/healthz
+          node tests/browser-smoke.mjs

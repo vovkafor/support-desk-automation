@@ -1,0 +1,161 @@
+[
+  {
+    "id": "KB-101",
+    "category": "access",
+    "title": "Reset your password",
+    "section": "Account recovery",
+    "terms": [
+      "reset password",
+      "forgot password",
+      "password reset",
+      "sign in",
+      "reset email",
+      "log in",
+      "locked out",
+      "recovery link",
+      "reset link",
+      "can’t remember",
+      "cannot remember",
+      "credentials",
+      "login"
+    ],
+    "passage": "On the sign-in page, choose Forgot password and enter your account email. The reset link expires after 30 minutes. If the email does not arrive, check spam before requesting a new link.",
+    "version": "1.0"
+  },
+  {
+    "id": "KB-102",
+    "category": "access",
+    "title": "Use a two-step recovery code",
+    "section": "Account recovery",
+    "terms": [
+      "mfa",
+      "2fa",
+      "two step",
+      "two factor",
+      "authenticator",
+      "recovery code",
+      "backup code",
+      "verification code",
+      "lost phone",
+      "auth app"
+    ],
+    "passage": "At the two-step prompt, choose Use a recovery code and enter one of the unused codes saved when you enabled two-step verification. Each code works once.",
+    "version": "1.0"
+  },
+  {
+    "id": "KB-201",
+    "category": "billing",
+    "title": "Download a paid invoice",
+    "section": "Billing",
+    "terms": [
+      "invoice",
+      "receipt",
+      "transaction receipt",
+      "monthly bill",
+      "billing statement",
+      "payment history",
+      "tax invoice",
+      "proof of payment"
+    ],
+    "passage": "A workspace owner can open Settings → Billing → Invoice history. Select the paid invoice and choose Download PDF.",
+    "version": "1.0"
+  },
+  {
+    "id": "KB-202",
+    "category": "billing",
+    "title": "Replace the billing card",
+    "section": "Billing",
+    "terms": [
+      "billing card",
+      "credit card",
+      "payment method",
+      "debit card",
+      "new card",
+      "card expired",
+      "card expiry",
+      "card expires",
+      "card on file"
+    ],
+    "passage": "A workspace owner can open Settings → Billing → Payment methods and choose Replace card. Save the new payment method before removing the old one.",
+    "version": "1.0"
+  },
+  {
+    "id": "KB-301",
+    "category": "exports",
+    "title": "Export table data as CSV",
+    "section": "Reports",
+    "terms": [
+      "csv",
+      "spreadsheet",
+      "excel",
+      "raw rows",
+      "table data",
+      "data export",
+      "comma separated",
+      "raw data",
+      "export report",
+      "download report"
+    ],
+    "passage": "Open the report and choose Export → CSV. The download contains the rows selected by the report’s current filters.",
+    "version": "1.0"
+  },
+  {
+    "id": "KB-302",
+    "category": "exports",
+    "title": "Download a PDF report",
+    "section": "Reports",
+    "terms": [
+      "pdf",
+      "print",
+      "printable",
+      "pdf report",
+      "report pdf",
+      "page layout",
+      "export report",
+      "download report",
+      "snapshot"
+    ],
+    "passage": "Open the report and choose Export → PDF. The file captures the current page layout with the report’s active filters.",
+    "version": "1.0"
+  },
+  {
+    "id": "KB-401",
+    "category": "workspace",
+    "title": "Invite a teammate",
+    "section": "Workspace",
+    "terms": [
+      "invite",
+      "invitation",
+      "teammate",
+      "new member",
+      "add people",
+      "add colleague",
+      "add coworker",
+      "coworker",
+      "invite link"
+    ],
+    "passage": "A workspace admin can open Settings → Members → Invite, enter the teammate’s email, and choose a starting role. The invitation expires after seven days.",
+    "version": "1.1"
+  },
+  {
+    "id": "KB-402",
+    "category": "workspace",
+    "title": "Change a member’s role",
+    "section": "Workspace",
+    "terms": [
+      "change role",
+      "member role",
+      "role",
+      "roles",
+      "permissions",
+      "promote",
+      "downgrade",
+      "viewer",
+      "editor",
+      "admin access",
+      "access level"
+    ],
+    "passage": "A workspace admin can open Settings → Members, select the member, and choose Change role. The updated permissions take effect immediately.",
+    "version": "1.0"
+  }
+]

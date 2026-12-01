@@ -1,0 +1,8 @@
+{
+  "category_macro_f1": 0.85,
+  "route_accuracy": 0.85,
+  "handoff_precision": 0.80,
+  "handoff_recall": 0.90,
+  "reference_pass_rate": 0.90,
+  "grounded_draft_rate": 1.0
+}

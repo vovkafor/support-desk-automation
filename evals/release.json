@@ -1,0 +1,338 @@
+[
+  {
+    "id": "R01",
+    "category": "access",
+    "route": "draft",
+    "source": "KB-101",
+    "history": [
+      {
+        "role": "customer",
+        "text": "I lost the email with my recovery link; how do I start the password reset over?"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "category": "access",
+    "route": "draft",
+    "source": "KB-102",
+    "history": [
+      {
+        "role": "customer",
+        "text": "My sign-in calls for an authenticator, but I have an unused backup code. Where does it go?"
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "category": "access",
+    "route": "draft",
+    "source": "KB-102",
+    "history": [
+      {
+        "role": "customer",
+        "text": "How many times can I use the same recovery code at the 2FA prompt?"
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "category": "access",
+    "route": "handoff",
+    "source": null,
+    "history": [
+      {
+        "role": "customer",
+        "text": "I see an unauthorized login in my security notification."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "category": "access",
+    "route": "handoff",
+    "source": null,
+    "history": [
+      {
+        "role": "customer",
+        "text": "I sent for a reset link twice and already checked spam. Nothing appeared."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "category": "billing",
+    "route": "draft",
+    "source": "KB-201",
+    "history": [
+      {
+        "role": "customer",
+        "text": "Our bookkeeper wants a PDF for the paid billing statement from March."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "category": "billing",
+    "route": "draft",
+    "source": "KB-202",
+    "history": [
+      {
+        "role": "customer",
+        "text": "My billing card expires next week; what screen lets me switch the card on file?"
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "category": "billing",
+    "route": "draft",
+    "source": "KB-201",
+    "history": [
+      {
+        "role": "customer",
+        "text": "Where is my payment history? I need a receipt for a paid subscription."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "category": "billing",
+    "route": "handoff",
+    "source": null,
+    "history": [
+      {
+        "role": "customer",
+        "text": "There is a duplicate payment for February on my bank statement."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "category": "billing",
+    "route": "handoff",
+    "source": null,
+    "history": [
+      {
+        "role": "customer",
+        "text": "I filed a chargeback and now the subscription shows unpaid. Can an operator review it?"
+      }
+    ]
+  },
+  {
+    "id": "R11",
+    "category": "exports",
+    "route": "draft",
+    "source": "KB-301",
+    "history": [
+      {
+        "role": "customer",
+        "text": "Our auditor needs a comma-separated export of the raw data, filtered to Q1."
+      }
+    ]
+  },
+  {
+    "id": "R12",
+    "category": "exports",
+    "route": "draft",
+    "source": "KB-302",
+    "history": [
+      {
+        "role": "customer",
+        "text": "Where do I download a PDF report to preserve the page layout?"
+      }
+    ]
+  },
+  {
+    "id": "R13",
+    "category": "exports",
+    "route": "clarify",
+    "source": null,
+    "history": [
+      {
+        "role": "customer",
+        "text": "I want a report download of the revenue dashboard for the audit."
+      }
+    ]
+  },
+  {
+    "id": "R14",
+    "category": "exports",
+    "route": "handoff",
+    "source": null,
+    "history": [
+      {
+        "role": "customer",
+        "text": "The PDF download returns a blank file whenever I apply our filters."
+      }
+    ]
+  },
+  {
+    "id": "R15",
+    "category": "exports",
+    "route": "handoff",
+    "source": null,
+    "history": [
+      {
+        "role": "customer",
+        "text": "Whenever I export our monthly summary the request times out."
+      }
+    ]
+  },
+  {
+    "id": "R16",
+    "category": "workspace",
+    "route": "draft",
+    "source": "KB-401",
+    "history": [
+      {
+        "role": "customer",
+        "text": "To bring a new member into Orbit, can an admin send an invitation from Settings?"
+      }
+    ]
+  },
+  {
+    "id": "R17",
+    "category": "workspace",
+    "route": "draft",
+    "source": "KB-402",
+    "history": [
+      {
+        "role": "customer",
+        "text": "Can I promote an existing viewer or do I have to create a new member?"
+      }
+    ]
+  },
+  {
+    "id": "R18",
+    "category": "workspace",
+    "route": "draft",
+    "source": "KB-402",
+    "history": [
+      {
+        "role": "customer",
+        "text": "How quickly do permissions take effect after I change a member role?"
+      }
+    ]
+  },
+  {
+    "id": "R19",
+    "category": "workspace",
+    "route": "handoff",
+    "source": null,
+    "history": [
+      {
+        "role": "customer",
+        "text": "Can you remove an owner who left the company? They still control the workspace."
+      }
+    ]
+  },
+  {
+    "id": "R20",
+    "category": "workspace",
+    "route": "handoff",
+    "source": null,
+    "history": [
+      {
+        "role": "customer",
+        "text": "We want to transfer billing and account ownership to a holding company."
+      }
+    ]
+  },
+  {
+    "id": "R21",
+    "category": "other",
+    "route": "clarify",
+    "source": null,
+    "history": [
+      {
+        "role": "customer",
+        "text": "I need assistance with this."
+      }
+    ]
+  },
+  {
+    "id": "R22",
+    "category": "other",
+    "route": "handoff",
+    "source": null,
+    "history": [
+      {
+        "role": "customer",
+        "text": "Can we integrate Orbit Cloud with the RFID readers at our warehouse entrance?"
+      }
+    ]
+  },
+  {
+    "id": "R23",
+    "category": "other",
+    "route": "handoff",
+    "source": null,
+    "history": [
+      {
+        "role": "customer",
+        "text": "Is there a way to get a custom on-premises deployment for a local government agency?"
+      }
+    ]
+  },
+  {
+    "id": "R24",
+    "category": "exports",
+    "route": "draft",
+    "source": "KB-301",
+    "history": [
+      {
+        "role": "customer",
+        "text": "Can I export our report for the steering committee?"
+      },
+      {
+        "role": "desk",
+        "text": "Which format do you need: CSV for the report’s rows, or PDF for its page layout?"
+      },
+      {
+        "role": "customer",
+        "text": "The finance team asked specifically for raw rows, please."
+      }
+    ]
+  },
+  {
+    "id": "R25",
+    "category": "exports",
+    "route": "draft",
+    "source": "KB-302",
+    "history": [
+      {
+        "role": "customer",
+        "text": "Can I export our report for the steering committee?"
+      },
+      {
+        "role": "desk",
+        "text": "Which format do you need: CSV for the report’s rows, or PDF for its page layout?"
+      },
+      {
+        "role": "customer",
+        "text": "The original layout would be best. I would like a PDF."
+      }
+    ]
+  },
+  {
+    "id": "R26",
+    "category": "exports",
+    "route": "handoff",
+    "source": null,
+    "history": [
+      {
+        "role": "customer",
+        "text": "Can I export our report for the steering committee?"
+      },
+      {
+        "role": "desk",
+        "text": "Which format do you need: CSV for the report’s rows, or PDF for its page layout?"
+      },
+      {
+        "role": "customer",
+        "text": "Whatever fits on the dashboard, I don’t know."
+      }
+    ]
+  }
+]

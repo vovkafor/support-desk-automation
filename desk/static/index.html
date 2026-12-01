@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8fc">
+  <meta name="description" content="Relay Desk is a human-reviewed support triage demo.">
+  <title>Relay Desk · Support workspace</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 5h16l2 10v4H2v-4L4 5Z"/><path d="M2 14h6l2 2h4l2-2h6"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0 0 4h13M4 5v16m4-13h7m-7 4h7"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16M9 16v-4m5 4V8m5 8V5"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 15a2 2 0 0 1-2 2H9l-5 4V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10ZM8 8h8m-8 4h5"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6V3Zm8 0v5h5M9 12h7m-7 4h7"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="M15 15l5 5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><img src="/mark.svg" alt=""><div><strong>Relay<span>.</span></strong><small>SUPPORT OPERATIONS</small></div></div>
+      <nav aria-label="Workspace">
+        <p class="nav-label">Workspace</p>
+        <button data-page="inbox" class="active" aria-current="page"><svg><use href="#i-inbox"/></svg> Inbox <span id="nav-total" class="counter">—</span></button>
+        <button data-page="knowledge"><svg><use href="#i-book"/></svg> Knowledge base</button>
+        <button data-page="eval"><svg><use href="#i-chart"/></svg> Evaluation</button>
+      </nav>
+      <div class="side-footer">
+        <div class="mode"><span class="live-dot"></span><div><strong id="mode-label">Local workspace</strong><small>Synthetic data</small></div></div>
+        <div class="operator"><span class="avatar operator-avatar">OP</span><div><strong>Support Operator</strong><small>Orbit Cloud</small></div></div>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar"><span>Orbit Cloud <span class="divider">/</span> <b id="breadcrumb">Inbox</b></span><span class="demo-tag"><span></span> Demo workspace</span></header>
+      <section class="page" id="inbox">
+        <div class="page-heading">
+          <div><p class="eyebrow"><svg><use href="#i-inbox"/></svg> Support workspace</p><h1>Support inbox</h1><p>Turn incoming requests into a clear next step.</p></div>
+          <div class="actions"><button class="button secondary" id="reset"><svg><use href="#i-reset"/></svg> Reset demo</button><button class="button primary" id="new-ticket"><svg><use href="#i-plus"/></svg> New ticket</button></div>
+        </div>
+        <div class="metrics" id="metrics"></div>
+        <div class="workspace">
+          <section class="queue" aria-labelledby="queue-title">
+            <header class="queue-head"><h2 id="queue-title">Tickets <span class="counter" id="queue-total"></span></h2>
+              <label class="search"><svg><use href="#i-search"/></svg><input id="search" type="search" placeholder="Search tickets" autocomplete="off"></label>
+              <label class="filter">Status <select id="filter"><option value="all">All statuses</option><option value="new">New</option><option value="draft">Draft ready</option><option value="clarify">Needs reply</option><option value="handoff">Handoff</option></select></label>
+            </header>
+            <div id="ticket-list" class="ticket-list"></div>
+          </section>
+          <section id="conversation" class="conversation" aria-label="Conversation"></section>
+          <aside id="assistant" class="assistant" aria-label="Triage result"></aside>
+        </div>
+      </section>
+
+      <section class="page" id="knowledge" hidden>
+        <div class="page-heading"><div><p class="eyebrow"><svg><use href="#i-book"/></svg> Evidence library</p><h1>Knowledge base</h1><p>Versioned articles approved for Orbit Cloud support drafts.</p></div>
+          <button class="button secondary" id="back-inbox" hidden>Back to ticket</button>
+        </div>
+        <div class="article-grid" id="article-list"></div>
+      </section>
+
+      <section class="page" id="eval" hidden>
+        <div class="page-heading"><div><p class="eyebrow"><svg><use href="#i-chart"/></svg> Quality checks</p><h1>Evaluation</h1><p>Measured against fixed labels on synthetic support conversations.</p></div>
+          <div class="actions">
+            <label class="filter eval-filter">Engine <select id="eval-engine"><option value="offline">Offline</option><option value="llm">Local LLM</option></select></label>
+            <a class="button secondary" id="report-link" href="/api/evaluation" target="_blank" rel="noopener">Raw report <svg><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+        <div id="eval-report" class="report"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="create-dialog">
+    <form id="create-form">
+      <header><div><p class="eyebrow">Support inbox</p><h2>New demo ticket</h2></div><button type="button" class="icon-button" id="close-create" aria-label="Close dialog"><svg><use href="#i-x"/></svg></button></header>
+      <label>Customer name <input name="customer" required maxlength="80" placeholder="e.g. Ada Stone"></label>
+      <label>Subject <input name="subject" required maxlength="120" placeholder="What is the issue?"></label>
+      <label>Message <textarea name="message" required maxlength="3000" rows="4" placeholder="Describe the request using synthetic details."></textarea></label>
+      <p class="form-error" id="create-error" role="alert"></p>
+      <footer><button class="button primary" type="submit"><svg><use href="#i-plus"/></svg> Create ticket</button></footer>
+    </form>
+  </dialog>
+  <dialog id="reset-dialog">
+    <form id="reset-form">
+      <header><div><p class="eyebrow">Demo workspace</p><h2>Reset the queue?</h2></div></header>
+      <p>This restores the six example tickets and clears changes to the local demo queue.</p>
+      <footer><button type="button" class="button secondary" id="cancel-reset">Cancel</button><button type="submit" class="button primary">Reset queue</button></footer>
+    </form>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

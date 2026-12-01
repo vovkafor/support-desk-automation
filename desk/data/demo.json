@@ -1,0 +1,50 @@
+[
+  {
+    "id": "SD-1048",
+    "customer": "Nora Ellis",
+    "initials": "NE",
+    "subject": "Download last month’s invoice",
+    "message": "Hi, I’m closing last month’s books and need the PDF invoice for our workspace. Where can I download it?",
+    "time": "09:42"
+  },
+  {
+    "id": "SD-1047",
+    "customer": "Mateo Ruiz",
+    "initials": "MR",
+    "subject": "Export a report",
+    "message": "I need to export a report for my team. How do I download it?",
+    "time": "09:31"
+  },
+  {
+    "id": "SD-1046",
+    "customer": "Aisha Green",
+    "initials": "AG",
+    "subject": "Duplicate charge on our card",
+    "message": "Our card was charged twice this month. I can see two payments for the same subscription. Can someone review this?",
+    "time": "09:18"
+  },
+  {
+    "id": "SD-1045",
+    "customer": "Sam Chen",
+    "initials": "SC",
+    "subject": "Invite a teammate",
+    "message": "We hired a new analyst. Where can I invite them to our workspace?",
+    "time": "08:56"
+  },
+  {
+    "id": "SD-1044",
+    "customer": "Iris Weber",
+    "initials": "IW",
+    "subject": "Reset link expired",
+    "message": "My password reset link expired before I opened it. How can I request a fresh one?",
+    "time": "08:43"
+  },
+  {
+    "id": "SD-1043",
+    "customer": "Jules Martin",
+    "initials": "JM",
+    "subject": "Replace payment method",
+    "message": "The card on file expires soon. Where can the owner replace it?",
+    "time": "08:25"
+  }
+]

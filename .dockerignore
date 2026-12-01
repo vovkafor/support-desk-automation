@@ -1,0 +1,9 @@
+**
+!Dockerfile
+!desk/
+!desk/**
+!docs/
+!docs/offline-report.json
+!docs/llm-report.json
+**/__pycache__
+**/*.pyc

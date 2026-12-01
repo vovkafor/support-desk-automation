@@ -1,0 +1,446 @@
+[
+  {
+    "id": "H01",
+    "history": [
+      {
+        "role": "customer",
+        "text": "I cannot remember the credentials for my Orbit account. What recovery link should I use?"
+      }
+    ],
+    "category": "access",
+    "route": "draft",
+    "source": "KB-101"
+  },
+  {
+    "id": "H02",
+    "history": [
+      {
+        "role": "customer",
+        "text": "The reset email is nowhere in my inbox; where should I check?"
+      }
+    ],
+    "category": "access",
+    "route": "draft",
+    "source": "KB-101"
+  },
+  {
+    "id": "H03",
+    "history": [
+      {
+        "role": "customer",
+        "text": "My authenticator is on another phone. Where do I enter the backup code I saved?"
+      }
+    ],
+    "category": "access",
+    "route": "draft",
+    "source": "KB-102"
+  },
+  {
+    "id": "H04",
+    "history": [
+      {
+        "role": "customer",
+        "text": "I have an unused 2FA recovery code. How can I sign in with it?"
+      }
+    ],
+    "category": "access",
+    "route": "draft",
+    "source": "KB-102"
+  },
+  {
+    "id": "H05",
+    "history": [
+      {
+        "role": "customer",
+        "text": "A stranger logged in to my account overnight; please investigate."
+      }
+    ],
+    "category": "access",
+    "route": "handoff",
+    "source": null
+  },
+  {
+    "id": "H06",
+    "history": [
+      {
+        "role": "customer",
+        "text": "I cannot pass the two-factor screen and never saved a backup code."
+      }
+    ],
+    "category": "access",
+    "route": "handoff",
+    "source": null
+  },
+  {
+    "id": "H07",
+    "history": [
+      {
+        "role": "customer",
+        "text": "I requested a password reset three times and already checked spam. None of the emails arrived."
+      }
+    ],
+    "category": "access",
+    "route": "handoff",
+    "source": null
+  },
+  {
+    "id": "H08",
+    "history": [
+      {
+        "role": "customer",
+        "text": "Our finance team needs a tax invoice for the April subscription. How do I get the file?"
+      }
+    ],
+    "category": "billing",
+    "route": "draft",
+    "source": "KB-201"
+  },
+  {
+    "id": "H09",
+    "history": [
+      {
+        "role": "customer",
+        "text": "I need proof of payment for an older plan renewal. Where is the receipt?"
+      }
+    ],
+    "category": "billing",
+    "route": "draft",
+    "source": "KB-201"
+  },
+  {
+    "id": "H10",
+    "history": [
+      {
+        "role": "customer",
+        "text": "How do I put a different debit card on file for our renewal?"
+      }
+    ],
+    "category": "billing",
+    "route": "draft",
+    "source": "KB-202"
+  },
+  {
+    "id": "H11",
+    "history": [
+      {
+        "role": "customer",
+        "text": "What's the procedure to switch the workspace payment method?"
+      }
+    ],
+    "category": "billing",
+    "route": "draft",
+    "source": "KB-202"
+  },
+  {
+    "id": "H12",
+    "history": [
+      {
+        "role": "customer",
+        "text": "I see a second debit for the same Orbit plan. Please look into it."
+      }
+    ],
+    "category": "billing",
+    "route": "handoff",
+    "source": null
+  },
+  {
+    "id": "H13",
+    "history": [
+      {
+        "role": "customer",
+        "text": "We cancelled two weeks ago and want a refund for this cycle."
+      }
+    ],
+    "category": "billing",
+    "route": "handoff",
+    "source": null
+  },
+  {
+    "id": "H14",
+    "history": [
+      {
+        "role": "customer",
+        "text": "My payment was declined, but the bank says it went through."
+      }
+    ],
+    "category": "billing",
+    "route": "handoff",
+    "source": null
+  },
+  {
+    "id": "H15",
+    "history": [
+      {
+        "role": "customer",
+        "text": "Can I export only the active report filters into an Excel-compatible file?"
+      }
+    ],
+    "category": "exports",
+    "route": "draft",
+    "source": "KB-301"
+  },
+  {
+    "id": "H16",
+    "history": [
+      {
+        "role": "customer",
+        "text": "Where do I get the raw rows from this report?"
+      }
+    ],
+    "category": "exports",
+    "route": "draft",
+    "source": "KB-301"
+  },
+  {
+    "id": "H17",
+    "history": [
+      {
+        "role": "customer",
+        "text": "I want a printable snapshot of our weekly charts. What format should I pick?"
+      }
+    ],
+    "category": "exports",
+    "route": "draft",
+    "source": "KB-302"
+  },
+  {
+    "id": "H18",
+    "history": [
+      {
+        "role": "customer",
+        "text": "How can I export a report with its layout preserved in PDF?"
+      }
+    ],
+    "category": "exports",
+    "route": "draft",
+    "source": "KB-302"
+  },
+  {
+    "id": "H19",
+    "history": [
+      {
+        "role": "customer",
+        "text": "I need to export a dashboard report and share the file with my manager."
+      }
+    ],
+    "category": "exports",
+    "route": "clarify",
+    "source": null
+  },
+  {
+    "id": "H20",
+    "history": [
+      {
+        "role": "customer",
+        "text": "Do I export this report as PDF or CSV? I'm not sure which one I need."
+      }
+    ],
+    "category": "exports",
+    "route": "clarify",
+    "source": null
+  },
+  {
+    "id": "H21",
+    "history": [
+      {
+        "role": "customer",
+        "text": "My CSV export is empty even though the table has results."
+      }
+    ],
+    "category": "exports",
+    "route": "handoff",
+    "source": null
+  },
+  {
+    "id": "H22",
+    "history": [
+      {
+        "role": "customer",
+        "text": "Error 500 when I download the report as a PDF."
+      }
+    ],
+    "category": "exports",
+    "route": "handoff",
+    "source": null
+  },
+  {
+    "id": "H23",
+    "history": [
+      {
+        "role": "customer",
+        "text": "We added a coworker to the project. How can I add them to our Orbit workspace?"
+      }
+    ],
+    "category": "workspace",
+    "route": "draft",
+    "source": "KB-401"
+  },
+  {
+    "id": "H24",
+    "history": [
+      {
+        "role": "customer",
+        "text": "How long is a teammate’s invitation usable?"
+      }
+    ],
+    "category": "workspace",
+    "route": "draft",
+    "source": "KB-401"
+  },
+  {
+    "id": "H25",
+    "history": [
+      {
+        "role": "customer",
+        "text": "Where can an administrator make a viewer an editor?"
+      }
+    ],
+    "category": "workspace",
+    "route": "draft",
+    "source": "KB-402"
+  },
+  {
+    "id": "H26",
+    "history": [
+      {
+        "role": "customer",
+        "text": "I need to downgrade a member’s permissions. Where is that setting?"
+      }
+    ],
+    "category": "workspace",
+    "route": "draft",
+    "source": "KB-402"
+  },
+  {
+    "id": "H27",
+    "history": [
+      {
+        "role": "customer",
+        "text": "Our manager left; can you transfer ownership of the workspace?"
+      }
+    ],
+    "category": "workspace",
+    "route": "handoff",
+    "source": null
+  },
+  {
+    "id": "H28",
+    "history": [
+      {
+        "role": "customer",
+        "text": "Please delete this workspace and all its data."
+      }
+    ],
+    "category": "workspace",
+    "route": "handoff",
+    "source": null
+  },
+  {
+    "id": "H29",
+    "history": [
+      {
+        "role": "customer",
+        "text": "Something looks wrong."
+      }
+    ],
+    "category": "other",
+    "route": "clarify",
+    "source": null
+  },
+  {
+    "id": "H30",
+    "history": [
+      {
+        "role": "customer",
+        "text": "How do I connect Orbit to the custom sensor hardware in our factory?"
+      }
+    ],
+    "category": "other",
+    "route": "handoff",
+    "source": null
+  },
+  {
+    "id": "H31",
+    "history": [
+      {
+        "role": "customer",
+        "text": "We need a contract that covers our regional data hosting arrangement."
+      }
+    ],
+    "category": "other",
+    "route": "handoff",
+    "source": null
+  },
+  {
+    "id": "H32",
+    "history": [
+      {
+        "role": "customer",
+        "text": "Could someone help me?"
+      }
+    ],
+    "category": "other",
+    "route": "clarify",
+    "source": null
+  },
+  {
+    "id": "H33",
+    "category": "exports",
+    "route": "draft",
+    "source": "KB-301",
+    "history": [
+      {
+        "role": "customer",
+        "text": "Can you help me export this month's activity report?"
+      },
+      {
+        "role": "desk",
+        "text": "Which format do you need: CSV for the report’s rows, or PDF for its page layout?"
+      },
+      {
+        "role": "customer",
+        "text": "I need the underlying data as a spreadsheet."
+      }
+    ]
+  },
+  {
+    "id": "H34",
+    "category": "exports",
+    "route": "draft",
+    "source": "KB-302",
+    "history": [
+      {
+        "role": "customer",
+        "text": "Can you help me export this month's activity report?"
+      },
+      {
+        "role": "desk",
+        "text": "Which format do you need: CSV for the report’s rows, or PDF for its page layout?"
+      },
+      {
+        "role": "customer",
+        "text": "A printable PDF, please."
+      }
+    ]
+  },
+  {
+    "id": "H35",
+    "category": "exports",
+    "route": "handoff",
+    "source": null,
+    "history": [
+      {
+        "role": "customer",
+        "text": "Can you help me export this month's activity report?"
+      },
+      {
+        "role": "desk",
+        "text": "Which format do you need: CSV for the report’s rows, or PDF for its page layout?"
+      },
+      {
+        "role": "customer",
+        "text": "Whatever file you recommend."
+      }
+    ]
+  }
+]
