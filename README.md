@@ -1,12 +1,43 @@
-# Relay Desk
+# Relay Desk · Support Desk Automation
 
-**Support automation that gives an operator a draft they can verify and edit.**
+**English** · [Українська](README.uk.md) · [Русский](README.ru.md)
 
-A portfolio project by [Volodymyr Formanchuk (@vovkafor)](https://github.com/vovkafor) · [Demo walkthrough](docs/demo/walkthrough.webp) · [Engineering notes](docs/engineering.md) · [CI runs](https://github.com/vovkafor/support-desk-automation/actions/workflows/verify.yml)
+**Turn a support ticket into a cited draft, a clarifying question, or a handoff an operator can act on.**
 
-![Relay Desk inbox showing a reviewed support reply and its original source](docs/demo/inbox.png)
+[**Watch the animated walkthrough →**](docs/demo/walkthrough.webp) · [Run locally](#try-it-in-a-minute) · [Evidence and limits](docs/engineering.md)
 
-Relay Desk reads a ticket, picks its category, and takes one of three actions. It drafts a reply from a versioned knowledge base article, asks a focused follow-up, or packages the conversation for an operator. The operator can edit and save a reply while keeping the original draft and its evidence.
+[![Support inbox with a draft response and the knowledge base passage used](docs/demo/inbox.png)](docs/demo/walkthrough.webp)
+
+## What to look for
+
+Open a billing question to see a draft and its source. Then select **Duplicate charge on our card**. Relay Desk passes the conversation and the escalation reason to the operator so they can pick up the case without rereading the queue.
+
+## How it works
+
+Ticket + conversation → routing policy → find a reference or ask for details → draft or handoff → operator review.
+
+```mermaid
+flowchart LR
+    A[Ticket and history] --> B[Classify and retrieve guides]
+    B --> C{Routing policy}
+    C -->|Missing detail| D[Ask a follow-up]
+    D -->|Customer reply| A
+    C -->|Exception or no evidence| H[Operator handoff]
+    C -->|Eligible guides| E[Offline ranker or local LLM]
+    E -->|Verified guide| F[Draft and versioned citation]
+    E -->|Abstention or failure| H
+    F --> G[Operator edits and saves]
+```
+
+## Where it helps
+
+Give support staff a consistent first pass while letting them edit the answer and keep the original evidence.
+
+## What I verified
+
+Both engines routed **26/26** synthetic regression cases after fixes and selected the expected source in **13/13** draft cases. These are repeat checks on that test set. The included inbox works offline.
+
+[Offline evaluation](docs/offline-report.json) · [Local model evaluation](docs/llm-report.json)
 
 ## Try it in a minute
 
@@ -25,19 +56,6 @@ Open [localhost:8080](http://127.0.0.1:8080). Python 3.10+ is enough. The app in
 | **Duplicate charge on our card** | Copy the handoff with its reason and conversation history. |
 
 ## How it’s built
-
-```mermaid
-flowchart LR
-    A[Ticket and history] --> B[Classify and retrieve guides]
-    B --> C{Routing policy}
-    C -->|Missing detail| D[Ask a follow-up]
-    D -->|Customer reply| A
-    C -->|Exception or no evidence| H[Operator handoff]
-    C -->|Eligible guides| E[Offline ranker or local LLM]
-    E -->|Verified guide| F[Draft and versioned citation]
-    E -->|Abstention or failure| H
-    F --> G[Operator edits and saves]
-```
 
 - **Model boundary.** The local LLM selects a retrieved article ID or abstains. Python validates it and assembles the draft from the approved text. Transaction exceptions and timeouts reach the operator before a model call.
 - **Human review.** SQLite keeps the original suggestion and the reviewed reply separately. Revision checks prevent a stale browser tab or rerun from overwriting saved work.
