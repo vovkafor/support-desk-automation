@@ -4,9 +4,15 @@
 
 **Перетворює звернення на чернетку з джерелом, уточнення або передачу оператору з контекстом.**
 
-[**Переглянути анімований приклад →**](docs/demo/walkthrough.webp) · [Локальний запуск](README.md#try-it-in-a-minute) · [Докази й обмеження](docs/engineering.md)
+[**Інтерактивне демо →**](https://vovkafor.github.io/routine-studio/showcase/?project=support-desk-automation&lang=uk) · [Відеоогляд](docs/media/walkthrough.webm) · [Локальний запуск](#локальний-запуск)
 
-[![Відкрити перегляд · Relay Desk · Support Desk Automation](docs/demo/inbox.png)](docs/demo/walkthrough.webp)
+| **26/26** | **13/13** | **3 маршрути** |
+| --- | --- | --- |
+| Спрямування після виправлень | Очікувані джерела | Чернетка, уточнення, передача |
+
+[![Відкрити перегляд · Relay Desk · Support Desk Automation](docs/demo/inbox.png)](https://vovkafor.github.io/routine-studio/showcase/?project=support-desk-automation&lang=uk)
+
+[Докази вимірювань](docs/offline-report.json)
 
 ## Що подивитися в демо
 
@@ -24,12 +30,27 @@
 
 Після виправлень обидва рушії правильно спрямували **26/26** синтетичних звернень і вибрали очікуване джерело в **13/13** чернеток. Це повторна перевірка на тому самому наборі. Демо працює офлайн.
 
+## Огляд проєкту
+
+[Відеоогляд](docs/media/walkthrough.webm) · [Інтерактивне демо](https://vovkafor.github.io/routine-studio/showcase/?project=support-desk-automation&lang=uk)
+
 ## Локальний запуск
 
-Відкрийте http://127.0.0.1:8080 після запуску.
+Python 3.10+. Відкрийте http://127.0.0.1:8080. Перегляньте шість синтетичних звернень, відкрийте джерело, відредагуйте й збережіть чернетку. Для інференсу налаштуйте локальний чат-сервер за технічним посібником.
 
 ```sh
 python3 -m desk.server
 ```
 
-[Технічний посібник англійською](README.md#try-it-in-a-minute)
+## Відтворення перевірок
+
+```sh
+python3 -m unittest discover -s tests -v
+python3 -m evals.run --out /tmp/relay-report.json
+```
+
+## Як читати результати
+
+Модель може вибрати ідентифікатор схваленої статті або утриматися від відповіді. Вона не надсилає повідомлень. Ризикові звернення передаються оператору. SQLite зберігає вихідну пропозицію й редаговану відповідь окремо та перевіряє версію перед збереженням.
+
+[Технічний посібник](docs/engineering.md)

@@ -4,9 +4,15 @@
 
 **Превращает обращение в черновик с источником, уточняющий вопрос или передачу оператору с контекстом.**
 
-[**Посмотреть анимированный пример →**](docs/demo/walkthrough.webp) · [Локальный запуск](README.md#try-it-in-a-minute) · [Доказательства и ограничения](docs/engineering.md)
+[**Интерактивное демо →**](https://vovkafor.github.io/routine-studio/showcase/?project=support-desk-automation&lang=ru) · [Видеообзор](docs/media/walkthrough.webm) · [Локальный запуск](#локальный-запуск)
 
-[![Открыть просмотр · Relay Desk · Support Desk Automation](docs/demo/inbox.png)](docs/demo/walkthrough.webp)
+| **26/26** | **13/13** | **3 маршрута** |
+| --- | --- | --- |
+| Маршрутизация после исправлений | Ожидаемые источники | Черновик, уточнение, передача |
+
+[![Открыть просмотр · Relay Desk · Support Desk Automation](docs/demo/inbox.png)](https://vovkafor.github.io/routine-studio/showcase/?project=support-desk-automation&lang=ru)
+
+[Данные замеров](docs/offline-report.json)
 
 ## Что посмотреть в демо
 
@@ -24,12 +30,27 @@
 
 После исправлений оба движка правильно направили **26/26** синтетических обращений и выбрали ожидаемый источник в **13/13** черновиков. Это повторная проверка на том же наборе. Демо работает офлайн.
 
+## Обзор проекта
+
+[Видеообзор](docs/media/walkthrough.webm) · [Интерактивное демо](https://vovkafor.github.io/routine-studio/showcase/?project=support-desk-automation&lang=ru)
+
 ## Локальный запуск
 
-Откройте http://127.0.0.1:8080 после запуска.
+Python 3.10+. Откройте http://127.0.0.1:8080. Посмотрите шесть синтетических обращений, откройте источник, отредактируйте и сохраните черновик. Для инференса настройте локальный чат-сервер по техническому руководству.
 
 ```sh
 python3 -m desk.server
 ```
 
-[Техническое руководство на английском](README.md#try-it-in-a-minute)
+## Воспроизведение проверок
+
+```sh
+python3 -m unittest discover -s tests -v
+python3 -m evals.run --out /tmp/relay-report.json
+```
+
+## Как читать результаты
+
+Модель может выбрать идентификатор одобренной статьи или воздержаться. Она не отправляет сообщения. Рискованные обращения передаются оператору. SQLite сохраняет исходную подсказку и отредактированный ответ отдельно и проверяет версию перед записью.
+
+[Техническое руководство](docs/engineering.md)

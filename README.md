@@ -4,9 +4,15 @@
 
 **Turn a support ticket into a cited draft, a clarifying question, or a handoff an operator can act on.**
 
-[**Watch the animated walkthrough →**](docs/demo/walkthrough.webp) · [Run locally](#try-it-in-a-minute) · [Evidence and limits](docs/engineering.md)
+[**Interactive demo →**](https://vovkafor.github.io/routine-studio/showcase/?project=support-desk-automation&lang=en) · [Video walkthrough](docs/media/walkthrough.webm) · [Run locally](#run-locally)
 
-[![Support inbox with a draft response and the knowledge base passage used](docs/demo/inbox.png)](docs/demo/walkthrough.webp)
+| **26/26** | **13/13** | **3 routes** |
+| --- | --- | --- |
+| Ticket routing after fixes | Expected sources | Draft, clarify, hand off |
+
+[![Support inbox with a draft response and the knowledge base passage used](docs/demo/inbox.png)](https://vovkafor.github.io/routine-studio/showcase/?project=support-desk-automation&lang=en)
+
+[Measurement evidence](docs/offline-report.json)
 
 ## What to look for
 
@@ -39,30 +45,27 @@ Both engines routed **26/26** synthetic regression cases after fixes and selecte
 
 [Offline evaluation](docs/offline-report.json) · [Local model evaluation](docs/llm-report.json)
 
-## Try it in a minute
+## Project walkthrough
+
+[Video walkthrough](docs/media/walkthrough.webm) · [Interactive demo](https://vovkafor.github.io/routine-studio/showcase/?project=support-desk-automation&lang=en)
+
+## Run locally
+
+Python 3.10+. Open http://127.0.0.1:8080. Start with the six synthetic tickets, inspect an original source, and edit and save a draft. For full model inference, configure the loopback chat endpoint from the engineering guide.
 
 ```sh
-git clone https://github.com/vovkafor/support-desk-automation.git
-cd support-desk-automation
 python3 -m desk.server
 ```
 
-Open [localhost:8080](http://127.0.0.1:8080). Python 3.10+ is enough. The app includes six synthetic tickets and runs without model downloads or API keys.
+## Reproduce the checks
 
-| Open this ticket | Try this |
-| --- | --- |
-| **Download last month’s invoice** | Run triage, open the cited article, then edit and save the draft. |
-| **Export a report** | Run triage, add “I need a CSV for Excel” as a simulated reply, and run triage again. |
-| **Duplicate charge on our card** | Copy the handoff with its reason and conversation history. |
+```sh
+python3 -m unittest discover -s tests -v
+python3 -m evals.run --out /tmp/relay-report.json
+```
 
-## How it’s built
+## How to interpret the results
 
-- **Model boundary.** The local LLM selects a retrieved article ID or abstains. Python validates it and assembles the draft from the approved text. Transaction exceptions and timeouts reach the operator before a model call.
-- **Human review.** SQLite keeps the original suggestion and the reviewed reply separately. Revision checks prevent a stale browser tab or rerun from overwriting saved work.
-- **Reproducibility.** The offline engine makes the same workflow available without inference. CI checks types, the evaluation gates, the Docker image and the browser workflow.
+The model can select an approved article ID or abstain. It cannot send replies. Higher-risk cases go to an operator. SQLite keeps the original suggestion and edited reply separately and checks revisions before saving.
 
-## What was measured
-
-The first run exposed two concrete failure modes: an export timeout triggered a clarification, and the offline ranker picked an invitation article for a role change. Both have dedicated regression tests. After the fixes, both engines routed **26/26 synthetic regression cases** correctly and selected the expected source in **13/13** draft cases. In that run, p95 was **0.15 ms** offline and **648 ms** with local inference. [Offline report](docs/offline-report.json) · [Local LLM report](docs/llm-report.json)
-
-This is a local, single-operator app for a fictional SaaS product. It keeps drafts in the workspace for review and has no outbound support integration.
+[Technical guide](docs/engineering.md)
