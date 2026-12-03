@@ -6,6 +6,10 @@
 
 [**Interactive demo →**](https://vovkafor.github.io/routine-studio/showcase/?project=support-desk-automation&lang=en) · [Video walkthrough](docs/media/walkthrough.webm) · [Run locally](#run-locally)
 
+## Why I built it
+
+I wanted to automate the first few minutes of reading a support ticket: identify the issue, find the relevant policy and decide whether anything is missing. I built three explicit paths so an operator gets a usable draft when the answer is supported and a clear handoff when judgment is needed.
+
 | **26/26** | **13/13** | **3 routes** |
 | --- | --- | --- |
 | Ticket routing after fixes | Expected sources | Draft, clarify, hand off |
@@ -13,6 +17,10 @@
 [![Support inbox with a draft response and the knowledge base passage used](docs/demo/inbox.png)](https://vovkafor.github.io/routine-studio/showcase/?project=support-desk-automation&lang=en)
 
 [Measurement evidence](docs/offline-report.json)
+
+## Results at a glance
+
+![Offline routing decisions](docs/portfolio-evidence.en.svg)
 
 ## What to look for
 
